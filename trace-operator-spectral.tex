@@ -1,0 +1,849 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Fplus}{\mathcal F_+}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\DeclareMathOperator{\supp}{supp}
+\title{Frequency cancellation between the diagonal and beta-model\\
+components of the Li--Liu Goldbach operator}
+\author{Zheng Liu\\
+\small School of Computer Science and Communication Engineering\\
+\small Jiangsu University, Zhenjiang, Jiangsu, China\\
+\small ORCID: \href{https://orcid.org/0009-0002-9755-5303}{0009-0002-9755-5303}}
+\date{24 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(N\) tend to infinity through the even integers, write \(L=\log N\),
+and fix \(c>0\). On the Hardy strip with left boundary
+\(\alpha=c/L\), let \(D_c\) and \(K_c\) denote the arithmetic diagonal and
+continued beta model of the Li--Liu Goldbach operator.
+We identify \(D_c\) and \(-K_c\), up to \(o_c(L)\) in operator norm,
+with forms having respective weights \(e^{-2cv/L}v_+\) and
+\(e^{-2cv/L}(v-L)_+\) on the same frequency axis. These weights give
+the limit of \(\|D_c+K_c\|_{\op}/\|D_c\|_{\op}\): it is \(1\) for
+\(c\geq 1/2\) and \(2c e^{1-2c}<1\) for \(0<c<1/2\). A separate
+trace calculation gives \(\tr(D_c+K_c)/\tr D_c\to 1-e^{-2c}\).
+For each fixed \(\theta>0\)
+we give Weyl laws for the eigenvalues of \(D_c\), \(-K_c\), and
+\(D_c+K_c\) above \(\theta L\). The leading coefficients follow
+by reducing the three frequency models to one-dimensional
+Schr\"odinger operators and bracketing their negative spectra.
+At \(c=1\) the counts for \(D_1\)
+and \(D_1+K_1\) have the same positive leading term for
+\(2\pi e^{-2}\le\theta<\pi/e\); for \(0<\theta<2\pi e^{-2}\),
+adding \(K_1\) reduces the count by a positive multiple of \(L\) to
+leading order. These results are unconditional. Under the generalized
+Riemann hypothesis for primitive Dirichlet \(L\)-functions of conductor
+dividing \(N\), the full residual is trace class with trace norm \(O(L^2)\).
+\end{abstract}
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 47B10; Secondary 11P32.\\
+\textit{Keywords.} Weyl law, trace class, Hardy space, Goldbach operator.
+
+\section{Frequency cancellation and norm asymptotics}
+Li and Liu encode the error in a weighted Goldbach count as a quadratic
+form of a residual operator \(T=P-D-K\). Here \(P\) is a Gram operator
+built from odd Dirichlet characters, \(D\) is the arithmetic diagonal,
+and \(K\) is the analytic continuation of a model built from Euler's beta
+function. They give trace bounds for \(P,D\) and the bound
+\(\|K\|_{\HS}\ll(\log N)^2\) \cite[Prop.~6.5]{LL}. For fixed \(N\),
+they also show that the quadratic singularities of the diagonal and model
+kernels cancel as \(\Re s\downarrow0\) \cite[Appendix~A.4,
+(A.9)--(A.10)]{LL}. We instead let \(N\) grow with the left boundary of
+the Hardy strip at \(\alpha=c/L\), for fixed \(c>0\) and \(L=\log N\).
+We denote the components on this strip by \(D_c,K_c\) and omit the
+subscript at \(c=1\). Our main estimate identifies their weights on a
+common frequency axis with an operator norm error of
+\(O_c((1+\log L)^3)=o_c(L)\). This permits comparison of their
+spectra at the scale \(L\).
+For \(c=1\), the trace calculation and the comparison on the common
+frequency axis give, respectively,
+\[
+ \frac{\tr(D+K)}{\tr D}\longrightarrow 1-e^{-2},
+ \qquad
+ \frac{\|D+K\|_{\op}}{\|D\|_{\op}}\longrightarrow 1 .
+\]
+The difference comes from the part of the diagonal weight beyond \(L\).
+The peak at \(L/2\) survives. The same comparison sharpens the
+Hilbert--Schmidt bound to an asymptotic of order \(L^{3/2}\).
+Theorem~\ref{thm:weyl} counts eigenvalues of all three operators
+\(D_c,-K_c,D_c+K_c\). Corollary~\ref{cor:bands} identifies the range
+of thresholds at which cancellation changes the leading count for \(c=1\).
+Li and Liu also introduced the family of strips with \(\alpha=c/L\)
+\cite[Appendix~A.1]{LL}. Proposition~\ref{prop:scale} determines where
+the diagonal peak falls in this family. It meets the cutoff at \(c=1/2\).
+
+For a given semiclassical symbol, its supremum governs the top of the
+spectrum under the quantization hypotheses of Pelayo, Polterovich
+and V\~u Ng\d{o}c \cite{PPV}. For the diagonal and the beta model,
+the arithmetic comparison \eqref{eq:comparison} uses both the Euler
+product and the phase of the Gamma quotient. Once the weights
+are known, elementary wave packets recover their maxima, even at the
+corner of the combined weight.
+
+For each of the three rescaled weights \(q\) in Theorem~\ref{thm:weyl},
+exchanging the Gram factors of its positive comparison operator and
+rescaling the frequency variable gives the free one-dimensional resolvent
+kernel multiplied by \(2\pi\sqrt{q(x)q(y)}\).
+Frank \cite[Theorem~1]{Frank} treats semiclassical
+Riesz means of order \(\gamma\geq 1/2\) in dimension one. We prove the
+counting law at order zero directly by Dirichlet--Neumann bracketing in
+Section~\ref{sec:weyl}.
+
+Let \(N\) be a sufficiently large even integer, \(L=\log N\),
+\(\beta=1/8\), \(J=1+\log L\).
+Our Hilbert space is the Hardy space
+of the strip \(\alpha<\Re s<\beta\), with squared norm
+\(\|f\|_H^2=\|f_\alpha\|_{L^2(\R,dt)}^2+\|f_\beta\|_{L^2(\R,dt)}^2\)
+and no factor of \(1/(2\pi)\).
+Write \(S=\Sg(N)=2C_2\prod_{p\mid N,p>2}(p-1)/(p-2)\), where
+\(C_2=\prod_{p>2}(1-(p-1)^{-2})\); in particular \(S\ll J\).
+Write \(\mathrm{GRH}(N)\) for the Riemann hypothesis for all primitive
+Dirichlet \(L\)-functions of conductor dividing \(N\), including \(\zeta\).
+Under this hypothesis \(P,D\ge0\) and \(\tr P+\tr D\ll L^2\)
+\cite[Prop.~6.5]{LL}. The formulas for \(D\) and \(K\) below do not
+require this hypothesis.
+
+For boundary data \(f=(f_\alpha,f_\beta)\), set
+\[
+ m_\sigma(t)=(1+\sigma+it)^{-1},\qquad
+ G_\sigma(v)=\int_{\mathbb R} f_\sigma(t)\overline{m_\sigma(t)}e^{itv}\,dt .
+\]
+Write \(x_+=\max(x,0)\) and define three weights on the same frequency axis:
+\[
+ d_L(v)=e^{-2v/L}v_+,\qquad W_L(v)=e^{-2v/L}(v-L)_+,\qquad
+ a_L(v)=d_L(v)-W_L(v).
+\]
+
+\begin{theorem}\label{thm}
+Uniformly for sufficiently large even \(N\), the model \(K\) is trace
+class and
+\begin{equation}\label{tr}
+ \tr K=-\frac{\pi}{4e^2}L^2+O(LJ),\qquad \tr K_+\ll L .
+\end{equation}
+Here \(K_+\) denotes the positive part of \(K\). On the Hardy space, uniformly in \(f\),
+\begin{align}
+ \langle (D+K)f,f\rangle
+ &=\int_\R a_L(v)|G_\alpha(v)|^2\,dv+O(J^3)\|f\|^2, \label{freq}\\
+ D+K&\geq -C J^3 I,\qquad
+ \|D+K\|_{\op}=(\pi/e+o(1))L .\label{form}
+\end{align}
+The constant \(C\) is absolute. These conclusions need no GRH.
+\end{theorem}
+
+For \(0\le v\le L\), the combined weight \(a_L\) equals the diagonal
+weight \(v e^{-2v/L}\). For \(v>L\) it equals \(L e^{-2v/L}\).
+Both weights therefore attain their maximum \(L/(2e)\) at \(v=L/2\);
+in particular, \(\|D+K\|_{\op}\sim\|D\|_{\op}\).
+
+\begin{corollary}\label{cor:model}
+As \(N\) tends to infinity through the even integers, the continued
+model satisfies, unconditionally,
+\[
+ \|K\|_1=\frac{\pi}{4e^2}L^2+O(LJ),\quad
+ \|K\|_{\HS}\sim\frac{\pi}{4\sqrt{2}\,e^2}L^{3/2},\quad
+ \|K\|_{\op}\sim\frac{\pi}{e^3}L .
+\]
+\end{corollary}
+
+\begin{corollary}\label{cor:trace}
+As \(N\) tends to infinity through the even integers,
+\[
+ \tr D=\frac{\pi}{4}L^2+O(L),\qquad
+ \frac{\tr(D+K)}{\tr D}=1-e^{-2}+O(J/L).
+\]
+\end{corollary}
+
+\begin{theorem}[Weyl laws on the common frequency axis]\label{thm:weyl}
+Let \(N_>(s;B)\) count, with multiplicity, the eigenvalues of \(B\)
+strictly greater than \(s>0\). For fixed \(c>0\), put
+\[
+ d_c(x)=e^{-2cx}x_+,\quad w_c(x)=e^{-2cx}(x-1)_+,\quad
+ a_c(x)=d_c(x)-w_c(x)=e^{-2cx}\min(x_+,1).
+\]
+For each \((B,q)\in\{(D_c,d_c),\,(-K_c,w_c),\,(D_c+K_c,a_c)\}\)
+and every fixed \(\theta>0\), unconditionally as \(N\to\infty\)
+through even integers,
+\begin{equation}\label{eq:weyl}
+ \frac{N_>(\theta L;B)}{L}\longrightarrow
+ \Phi_q(\theta):=\frac1\pi\int_{\mathbb R}
+       \sqrt{\bigl(2\pi q(x)/\theta-1\bigr)_+}\,dx .
+\end{equation}
+For \(B=-K_c\) this counts the eigenvalues of \(K_c\) below
+\(-\theta L\). Its coefficient is positive precisely for
+\(0<\theta<\theta_c=\pi/(ce^{1+2c})\). At \(\theta_c\) the count is
+\(o_c(L)\); for fixed \(\theta>\theta_c\) it is eventually zero.
+\end{theorem}
+
+\begin{corollary}[Cancellation in the positive spectrum at \(c=1\)]\label{cor:bands}
+Fix \(\theta>0\). For \(2\pi e^{-2}\le\theta<\pi/e\), the counts
+\(N_>(\theta L;D)\) and \(N_>(\theta L;D+K)\) have the same positive
+leading term. For \(0<\theta<2\pi e^{-2}\),
+\[
+ N_>(\theta L;D)-N_>(\theta L;D+K)
+   =\bigl(\Phi_{d_1}(\theta)-\Phi_{a_1}(\theta)\bigr)L+o_\theta(L),
+\]
+and the coefficient of \(L\) is strictly positive.
+\end{corollary}
+
+\begin{corollary}\label{cor:full}
+Under \(\mathrm{GRH}(N)\), the residual \(T=P-D-K\) satisfies
+\[
+ \|T\|_1\ll L^2,\qquad -(\pi/e+o(1))L I\leq T\leq P+C J^3 I .
+\]
+\end{corollary}
+
+\section{The continued kernel as a trace-class difference}
+Use \cite[(6.16)]{LL} and put
+\[
+ X(s)=\frac{\Gamma((3/2-s)/2)}{\Gamma((3/2+s)/2)},\quad
+ B(w)=\prod_{p\nmid 2N}\left(1+\frac{p^{-w}}{p-2}\right)
+      =\sum_d c_d d^{-w}.
+\]
+The nonzero \(c_d\) correspond to squarefree \(d\) coprime to \(2N\),
+and equal \(\prod_{p\mid d}(p-2)^{-1}\). For \(w=s+\bar z\) the boundary
+kernel of \(K\) is
+\[
+ S(\pi/N)^w B(w)\zeta(1-w)
+       \frac{X(s)\overline{X(z)}}{(1+s)(1+\bar z)} .
+\]
+Uniformly for \(0<u\le 2\beta\) we have \(S N^{-u} B(u)\ll u^{-1}\)
+by the Euler-product estimate after (6.16) in \cite{LL}.
+Stirling's formula gives \(|X(\sigma+it)|\ll(1+|t|)^{-\sigma}\)
+uniformly for \(0\le\sigma\le\beta\).
+
+Write \(h_{x,d}(s)=(\pi x/(Nd))^s X(s)/(1+s)\) and
+\(U_{x,d}=h_{x,d}\otimes h_{x,d}\), where \(h\otimes h\) acts by
+\(f\mapsto\langle f,h\rangle h\). Every such vector is a Hardy vector.
+For \(0<\Re w<1\), Euler summation gives
+\[
+ \zeta(1-w)=-\frac1w+
+  \sum_{n\ge1}\left(n^{w-1}-\int_n^{n+1}x^{w-1}\,dx\right).
+\]
+Thus \(K=R-V\), where \(V=S\sum_d c_d\int_0^1 U_{x,d}\,dx/x\)
+is positive, and
+\[
+ R=S\sum_{d,n}c_d
+ \left(\frac{U_{n,d}}n-\int_n^{n+1}\frac{U_{x,d}}x\,dx\right).
+\]
+To justify both identities in trace norm, let
+\(A_{n,d}=\sum_{\sigma=\alpha,\beta}(\pi n/(Nd))^{2\sigma}\).
+For \(x\in[n,n+1]\), the squared norm of \(h_{x,d}-h_{n,d}\)
+is \(O(A_{n,d}/n)\): on a boundary line the additional factor
+\(|(x/n)^s-1|^2\) is \(O(\min(1,(1+t^2)/n^2))\), integrated
+against \(O((1+t^2)^{-1})\). The trace norm of the difference of
+the two rank-one operators is at most the vector difference times
+the sum of their norms. As \(\norm{h_{x,d}}^2\ll A_{n,d}\), each
+cell is bounded in trace norm by \(O(A_{n,d}n^{-3/2})\), including the
+change from \(1/n\) to \(1/x\). Since \(2\beta=1/4\),
+\[
+ \norm R_1\ll S\sum_{\sigma=\alpha,\beta}(\pi/N)^{2\sigma}B(2\sigma)
+                 \sum_{n\ge1} n^{2\sigma-3/2}\ll L .
+\]
+Similarly \(\tr V\ll S\sum_\sigma(\pi/N)^{2\sigma}B(2\sigma)/(2\sigma)
+\ll L^2\). These convergent integrals and series give the specified
+boundary kernel (equivalently take finite partial sums and pass in
+Hilbert--Schmidt norm). Now \(K\le R\) gives \(\tr K_+\le\norm R_1\);
+in particular the positive spectrum of \(K\) has total mass \(O(L)\).
+
+For the constant in \eqref{tr}, set
+\(A(\sigma)=\int_\R |X(\sigma+it)/(1+\sigma+it)|^2dt\).
+Taking the traces of the rank-one expansion yields the exact formula
+\[
+ \tr K=S\sum_{\sigma=\alpha,\beta}
+      A(\sigma)(\pi/N)^{2\sigma}B(2\sigma)\zeta(1-2\sigma)<0.
+\]
+Both real zeta values are negative. We have \(A(\sigma)=\pi+O(\sigma)\)
+near \(0\), by Stirling and differentiation, dominated by
+\(O((1+\log(2+|t|))/(1+t^2))\). At \(u=2/L\),
+\(S B(u)=\zeta(1+u)(1+O(uJ))\): the unrestricted Euler product
+divided by \(\zeta(1+u)\), including \(2C_2\), equals 1 at 0 and has
+bounded derivative there. The extra factors at odd \(p\mid N\) are
+\((p-1)/(p-2+p^{-u})\) with total logarithm
+\(O(u\sum_{p\mid N,\ p>2}\log p/(p-2))=O(uJ)\).
+Splitting at \(p=L\) and using Mertens' estimate gives the latter bound.
+The Laurent expansion at 1 and \(N^{-2/L}=e^{-2}\) prove \eqref{tr}.
+
+\section{The diagonal and model on the same frequency axis}
+Work on the direct sum of the two boundary spaces, and denote by
+\(\Pi_H\) the orthogonal projection onto the closed subspace of Hardy
+traces \cite[Lemma~5.2]{LL}. With \(d_n(s)=n^{-s}/(1+s)\) and
+\(\Lambda\) the von Mangoldt function, the diagonal has the positive
+rank-one expansion \cite[Prop.~6.5]{LL}
+\begin{equation}\label{eq:diagonal}
+ D=\sum_{\substack{n\ge1\\(n,N)=1}}
+       \frac{\Lambda(n)^2}{n}\,d_n\otimes d_n .
+\end{equation}
+Each \(d_n\) and each \(h_{x,d}\) is a Hardy vector. Hence the same
+rank-one formulas on the direct sum define the zero extensions
+\(D=\Pi_H D\Pi_H\) and \(K=\Pi_H K\Pi_H\), with their original
+nonzero singular values.
+To make the normalization in \eqref{freq} explicit, let
+\((\Fplus g)(v)=(2\pi)^{-1/2}\int_\R g(t)e^{itv}\,dt\)
+and let \(M_q\) denote multiplication by \(q\). Then
+\(G_\alpha=\sqrt{2\pi}\Fplus(M_{\overline{m_\alpha}}f_\alpha)\).
+For a bounded real weight \(q\), write
+\[
+ Q_q(f)=\int_\R q(v)|G_\alpha(v)|^2\,dv .
+\]
+The operator representing \(Q_q\) on the left boundary is
+\(2\pi M_{m_\alpha}\Fplus^* M_q\Fplus M_{\overline{m_\alpha}}\).
+On the direct sum its right and mixed blocks are zero. In particular
+\(\lvert Q_q(f)\rvert\leq 2\pi\|q\|_\infty\|f_\alpha\|_2^2\).
+Write \(F_\sigma(v)=\int_\R f_\sigma(t)
+\overline{m_\sigma(t)X(\sigma+it)}e^{itv}\,dt\). Both \(F_\sigma\) and \(G_\sigma\) have
+\(H^1(\R)\) norm \(O(\|f_\sigma\|_2)\) by Plancherel.
+
+\paragraph{A uniform remainder bound.}
+In fact \(\norm R_{\op}\ll S\). The measure
+\(\nu=\sum_d c_d\delta_{\log d}\) has \(O(1)\) mass in every interval of
+length 1: on its support,
+\(d c_d=\prod_{p\mid d}(1+2/(p-2))\), and summing the divisor expansion
+over \(d\le X\) gives \(\sum_{d\le X}dc_d\ll X\) since
+\(\prod_{p>2}(1+2/(p(p-2)))<\infty\). Thus
+\(\nu([u,u+1])\le e^{-u}\sum_{d\le e^{u+1}}dc_d\ll1\)
+whenever \(e^{u+1}\ge1\); otherwise the interval has zero mass.
+For any translate of \(\nu\) and \(F\in H^1\),
+\[
+ \int |F|^2 d\nu\ll\|F\|_{H^1}^2,\qquad
+ \int |F(v+h)-F(v)|^2d\nu(v)\ll |h|\|F'\|_2^2
+ \quad (|h|\le1).
+\]
+The first inequality is Sobolev's inequality on successive unit intervals;
+the second is Cauchy--Schwarz on the interval of displacement,
+followed by integration in the opposite order. The boundary terms of
+\(\langle f,h_{x,d}\rangle\) are
+\(e^{-\sigma v}F_\sigma(v)\), \(v=\log(Nd/(\pi x))\).
+For \(n\le x\le n+1\) put \(u_d=\log(Nd/(\pi n))\) and
+\(h=-\log(x/n)\), so \(v=u_d+h\) and \(|h|\le1/n\).
+Both exponential amplitudes are \(O(n^\beta)\), and their difference
+is \(O(n^\beta |h|)\). Applying the first measure bound to the
+amplitude change and the second to the translation of \(F_\sigma\)
+gives
+\[
+ \sum_d c_d\big|e^{-\sigma(u_d+h)}F_\sigma(u_d+h)
+             -e^{-\sigma u_d}F_\sigma(u_d)\big|^2
+ \ll n^{2\beta}(h^2+|h|)\|f_\sigma\|_2^2 .
+\]
+The corresponding squared norm of the undifferenced coefficients is
+\(O(n^{2\beta}\|f_\sigma\|_2^2)\). Cauchy--Schwarz bounds the
+cell of \(R\) by \(O(S n^{2\beta-3/2}\|f\|^2)\), including the
+\(1/n-1/x\) term. Summation proves the claim.
+
+\paragraph{The positive terms.}
+On the left boundary the diagonal form is
+\[
+  \sum_{(n,N)=1}\Lambda(n)^2 n^{-1-2\alpha}|G_\alpha(\log n)|^2 .
+\]
+Its cumulative arithmetic mass satisfies
+\begin{equation}\label{eq:prime-mass}
+ M_N(v):=\sum_{\substack{n\le e^v\\(n,N)=1}}\Lambda(n)^2/n
+     =v^2/2+O(J^2)\qquad(v\ge0).
+\end{equation}
+Indeed, the prime number theorem with classical error term gives, by partial summation,
+\(\sum_{p\le x}(\log p)^2/p=\tfrac12(\log x)^2+O(1)\) for \(x\ge2\).
+Higher prime powers contribute \(O(1)\), since
+\(\sum_p(\log p)^2/[p(p-1)]<\infty\). Removing the primes dividing
+\(N\), with all their powers, costs at most \(\sum_{p\mid N}(\log p)^2/(p-1)\).
+For \(p\le L\) this is \(O(J^2)\) by the preceding prime sum. For
+\(p>L\) it is \(O((\log L)/L\cdot\sum_{p\mid N}\log p)=O(\log L)\),
+since \((\log t)/t\) decreases for \(t>e\). This proves the uniform error in
+\eqref{eq:prime-mass}.
+Partial integration against \(e^{-2\alpha v}|G_\alpha(v)|^2\)
+costs \(O(J^2)\|f\|^2\) by the \(H^1\) bound. The right boundary and
+mixed blocks of \(D\) have norm \(O(1)\) by the absolutely convergent
+sum \(\sum_n\Lambda(n)^2 n^{-1-\beta}\).
+Thus its main form is \(\int_0^\infty v e^{-2v/L}|G_\alpha(v)|^2\,dv\).
+
+\begin{lemma}[Uniform arithmetic weight]\label{lem:weight}
+For \(x\geq1\) and all sufficiently large even \(N\),
+\[
+ S\sum_{d\leq x}c_d=\log x+O(J^3).
+\]
+The implied constant is independent of both \(x\) and \(N\).
+\end{lemma}
+\begin{proof}
+Factor \(B(w)=\zeta(1+w)\sum_{k\geq1} b_k k^{-w}\).
+For \(p\nmid 2N\) the nonconstant local coefficients are
+\(b_p=2/(p(p-2))\) and \(b_{p^2}=-1/(p(p-2))\).
+For \(p\mid 2N\) there is just \(b_p=-1/p\).
+At \(w=0\) the local sums are respectively
+\((p-1)^2/[p(p-2)]\) and \(1-1/p\). The definition of the singular
+series, including its factor at 2, therefore gives \(S\sum_k b_k=1\).
+
+Write \(A=\sum_k|b_k|\). The local absolute sums are
+\(1+3/[p(p-2)]\) at \(p\nmid 2N\), whose product is bounded, and
+\(1+1/p\) at \(p\mid 2N\). Since \(N\) is even,
+\(\sum_{p\mid 2N}\log p\leq L\). Thus
+\[
+ \sum_{\substack{p\mid 2N\\p>L}}\frac1p\leq\frac1{\log L},
+ \qquad
+ \sum_{\substack{p\mid 2N\\p>L}}\frac{\log p}{p}\leq 1 .
+\]
+For \(p\leq L\), Mertens' estimates give
+\(\prod_{p\leq L}(1+1/p)\ll J\) and
+\(\sum_{p\leq L}(\log p)/p\ll J\). Hence \(A\ll J\).
+Expanding \(\log k\) over the local factors yields
+\[
+ \sum_k |b_k|\log k
+ \leq A\left(\sum_{p\nmid 2N}\frac{4\log p}{p(p-2)}
+        +\sum_{p\mid 2N}\frac{\log p}{p}\right)\ll J^2 .
+\]
+Finally \(\sum_{d\leq x}c_d=\sum_{k\leq x}b_k\sum_{m\leq x/k}1/m\).
+Replace the inner sum by \(\log(x/k)+O(1)\), then extend the
+coefficient of \(\log x\) to all \(k\), using \(\log x\leq\log k\)
+for \(k>x\). The total error after multiplication by \(S\) is
+\(O(S\sum_k|b_k|(1+\log k))=O(J^3)\).
+\end{proof}
+
+The substitution \(v=\log(Nd/(\pi x))\) in the positive form for \(V\)
+gives the left boundary weight \(e^{-2\alpha v}S\sum_{d\leq\pi e^v/N}c_d\)
+against \(|F_\alpha(v)|^2\,dv\). Lemma~\ref{lem:weight} replaces this
+weight by \(W_L(v)\) with uniform error \(O(J^3)\). Indeed the cutoff
+starts at \(L-\log\pi\), and translating the positive part by
+\(\log\pi\) changes it by at most \(\log\pi\). Both weights vanish
+below that cutoff. The same calculation on the right boundary gives
+an operator norm \(O(N^{-2\beta}(1+J^3))\). Positivity bounds the
+mixed blocks by the geometric mean of this estimate and the
+\(O(L)\) left boundary norm, hence by \(o(1)\).
+
+\begin{lemma}[Removal of the gamma factor]\label{lem:phase}
+Uniformly in \(N\) and in the left boundary data,
+\[
+ \left|\int_\R W_L(v)\bigl(|F_\alpha(v)|^2-|G_\alpha(v)|^2\bigr)\,dv\right|
+ \ll J\|f_\alpha\|_2^2 .
+\]
+\end{lemma}
+\begin{proof}
+Put \(X_t=X(\alpha+it)\) and \(m_t=m_\alpha(t)\). Direct integration
+with \(v=L+y\) gives
+\[
+ \left|\int_\R W_L(v)e^{i\xi v}\,dv\right|
+       =\frac{e^{-2}}{(2\alpha)^2+\xi^2}.
+\]
+The kernel difference contains the factor \(X_t\overline{X_u}-1\)
+or its conjugate. Split it as
+\((X_t-X_u)\overline{X_u}+(|X_u|^2-1)\).
+
+For the first term, Stirling's formula and the logarithmic derivative
+of the gamma function give \(|X_t|\ll1\) and
+\(|\partial_t X_t|\ll 1+\log(2+|t|)\). When \(|t-u|\leq1\) the
+two boundary factors \(m_t,m_u\) absorb the logarithm in the
+mean-value estimate. When \(|t-u|>1\) uniform boundedness suffices.
+Both row and column integrals of the absolute kernel are therefore
+bounded by a constant times
+\[
+ \int_\R\frac{\min(1,|\xi|)}{(2\alpha)^2+\xi^2}\,d\xi
+       \ll 1+\log(1/\alpha)=J .
+\]
+Schur's test gives an \(O(J)\) operator bound.
+
+For the second term, \(|X(iu)|=1\), and Stirling's formula on
+\(0\leq\sigma\leq\beta\) gives
+\(\big|\partial_\sigma |X(\sigma+iu)|^2\big|\ll1+\log(2+|u|)\).
+Integration from \(0\) to \(\alpha\) gives
+\(\sup_u |m_u|\,\big||X_u|^2-1\big|\ll\alpha\).
+The remaining convolution has operator norm \(2\pi\|W_L\|_\infty\)
+by Plancherel, while \(\|m_\alpha\|_\infty\leq1\).
+This part contributes \(O(\alpha L)=O(1)\).
+\end{proof}
+
+\paragraph{Comparison of the norms.}
+Combining the two lemmas with \(\|R\|_{\op}\ll S\) gives, on the
+direct sum of boundary spaces,
+\begin{equation}\label{eq:comparison}
+ \langle Df,f\rangle=Q_{d_L}(f)+O(J^2)\|f\|^2,\qquad
+ \langle Kf,f\rangle=-Q_{W_L}(f)+O(J^3)\|f\|^2 .
+\end{equation}
+Adding proves \eqref{freq} and the lower bound in \eqref{form}, since
+\(a_L\geq0\). The weights \(d_L\) and \(a_L\) have maximum \(L/(2e)\)
+at \(v=L/2\), while \(W_L\) has maximum \(L/(2e^3)\) at \(v=3L/2\).
+The bound for \(Q_q\) thus supplies the three norm upper bounds,
+up to \(o(L)\).
+
+For the matching lower bounds take \(f_\beta=0\) and
+\(f_\alpha(t)=b^{1/2}g(bt)e^{-itv_0}\), where \(b=\sqrt L\) and
+\(g\) is a smooth compactly supported unit vector in \(L^2(\R)\).
+On this support \(\overline{m_\alpha}=1+o(1)\) uniformly, so deleting
+that factor in \(Q_q\) costs \(o(L)\) for each of the three weights.
+The substitution \(v=v_0+by\) now gives
+\[
+ Q_q(f)=2\pi\int_\R q(v_0+by)|(\Fplus g)(y)|^2\,dy+o(L)
+       =2\pi q(v_0)+o(L).
+\]
+In the last equality take \(v_0=L/2\) for \(d_L,a_L\) and
+\(v_0=3L/2\) for \(W_L\). The rescaled weights \(q(Lx)/L\) are fixed
+bounded continuous functions and \(b/L\to0\), so dominated convergence
+applies. These test vectors have unit norm in the boundary direct sum.
+Projection onto the Hardy traces leaves the exact forms of \(D,K,D+K\)
+unchanged and has norm at most one. The absolute values of the tested
+forms are therefore lower bounds for the corresponding Hardy space
+operator norms. This proves \eqref{form}, gives
+\(\|D\|_{\op}=(\pi/e+o(1))L\), and gives the operator norm in
+Corollary~\ref{cor:model}, with a negative tested form for \(K\).
+
+For a self-adjoint trace-class operator \(K\),
+\(\|K\|_1=2\tr K_+-\tr K\). Equation~\eqref{tr} now proves the
+trace norm in Corollary~\ref{cor:model}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:trace}]
+Taking traces in \eqref{eq:diagonal} and integrating
+\(|1+\sigma+it|^{-2}\) on each boundary gives
+\[
+ \tr D=\sum_{\sigma=\alpha,\beta}\frac{\pi}{1+\sigma}
+             \int_0^\infty e^{-2\sigma v}\,dM_N(v).
+\]
+The term at the fixed boundary \(\beta\) is \(O(1)\), by absolute
+convergence of \(\sum_n\Lambda(n)^2 n^{-1-2\beta}\). On the left
+boundary, integration by parts in \eqref{eq:prime-mass} gives
+\[
+ 2\alpha\int_0^\infty e^{-2\alpha v}M_N(v)\,dv
+       =\frac{1}{4\alpha^2}+O(J^2).
+\]
+Since \(\alpha=1/L\), the factor \(\pi/(1+\alpha)\) gives
+\(\tr D=\pi L^2/4+O(L)\). The trace ratio follows by adding
+\(\tr K/\tr D\) from \eqref{tr} to \(1\).
+\end{proof}
+
+\section{The Hilbert--Schmidt norm of the model}
+Let \(A_L\) represent \(Q_{W_L}\) on the boundary direct sum. Its only
+nonzero block is on the left boundary. Set \(a=1+\alpha\) and
+\(u_v(t)=m_\alpha(t)e^{-itv}\) on that boundary, with zero right
+component. Then \(\langle f,u_v\rangle=G_\alpha(v)\) and
+\[
+ A_L=\int_\R W_L(v)\,u_v\otimes u_v\,dv,\qquad
+ \|A_L\|_1=\tr A_L
+ =\frac{\pi}{a}\int_\R W_L(v)\,dv=\frac{\pi e^{-2}}{4a}L^2.
+\]
+Indeed, the integrand is positive and
+\(\|u_v\|^2=\int_\R(a^2+t^2)^{-1}dt=\pi/a\), so the integral converges
+in trace norm. Equation~\eqref{eq:comparison} gives
+\(\|K+A_L\|_{\op}\ll J^3\). Since \(\|K\|_1+\|A_L\|_1\ll L^2\),
+\[
+ \|K+A_L\|_{\HS}^2
+ \le \|K+A_L\|_{\op}\|K+A_L\|_1
+ \ll J^3 L^2=o(L^3).
+\]
+It remains to evaluate \(\|A_L\|_{\HS}\). The Fourier transform of
+\((a^2+t^2)^{-1}\) gives
+\(\lvert\langle u_v,u_{v+h}\rangle\rvert=(\pi/a)e^{-a|h|}\).
+Taking the trace of \(A_L^2\) in the rank-one integral therefore gives
+\[
+ \|A_L\|_{\HS}^2
+ =\left(\frac{\pi}{a}\right)^2\!
+   \int_\R e^{-2a|h|}\int_\R W_L(v)W_L(v+h)\,dv\,dh .
+\]
+Write \(W_L(v)=Lw(v/L)\), with \(w(x)=e^{-2x}(x-1)_+\). After division
+by \(L^3\), the inner integral becomes
+\(\int_\R w(x)w(x+h/L)\,dx\). For each fixed \(h\) it tends to
+\(\|w\|_2^2\) by continuity of translation in \(L^2\), and is bounded
+by the same quantity. Since \(a\to1\), \(e^{-2a|h|}\le e^{-2|h|}\),
+and \(\int_\R e^{-2|h|}\,dh=1\), dominated convergence yields
+\[
+ \lim_{N\to\infty}L^{-3}\|A_L\|_{\HS}^2
+  =\pi^2\|w\|_2^2
+  =\pi^2 e^{-4}\int_0^\infty y^2e^{-4y}\,dy
+  =\frac{\pi^2}{32e^4}.
+\]
+The reverse triangle inequality transfers this limit to \(K\).
+This proves the Hilbert--Schmidt asymptotic in Corollary~\ref{cor:model}.
+
+\section{Moving the left boundary}\label{sec:scale}
+
+\begin{proposition}[Dependence on the Hardy-strip scale]\label{prop:scale}
+Fix \(c>0\), put \(\alpha_c=c/L\), and let \(D_c,K_c\) be the
+operators on the Hardy strip \(\alpha_c<\Re s<\beta\). Set
+\[
+ d_{c,L}(v)=e^{-2cv/L}v_+,\qquad
+ W_{c,L}(v)=e^{-2cv/L}(v-L)_+,\qquad
+ a_{c,L}=d_{c,L}-W_{c,L}.
+\]
+As \(N\to\infty\) through even integers, the two ratios satisfy
+\[
+ \frac{\tr(D_c+K_c)}{\tr D_c}=1-e^{-2c}+O_c(J/L),\qquad
+ \frac{\|D_c+K_c\|_{\op}}{\|D_c\|_{\op}}\longrightarrow
+ \begin{cases}
+  2c e^{1-2c},&0<c<1/2,\\
+  1,&c\geq1/2 .
+ \end{cases}
+\]
+The component asymptotics are
+\begin{align*}
+ \tr D_c&=\frac{\pi}{4c^2}L^2+O_c(L),&
+ \tr K_c&=-\frac{\pi e^{-2c}}{4c^2}L^2+O_c(LJ),\\
+ \|D_c\|_{\op}&=\left(\frac{\pi}{ce}+o_c(1)\right)L,&
+ \|K_c\|_{\HS}&\sim
+   \frac{\pi e^{-2c}}{4\sqrt{2}\,c^{3/2}}L^{3/2},\\
+ \|K_c\|_{\op}&=\left(\frac{\pi}{c e^{1+2c}}+o_c(1)\right)L .
+\end{align*}
+The estimates are unconditional. The constants may depend on the fixed \(c\).
+\end{proposition}
+
+\begin{proof}
+The trace-norm decomposition \(K_c=R_c-V_c\) is the same Euler-summation
+decomposition as in Section~2. For fixed \(c\), the Euler-product estimate
+there gives \(SB(u)=u^{-1}(1+O_c(uJ))\) at \(u=2c/L\), while
+\(\zeta(1-u)=-u^{-1}+O(1)\) and \(N^{-u}=e^{-2c}\).
+In the exact trace formula \(A(\alpha_c)=\pi+O_c(L^{-1})\) and
+the fixed right boundary contributes \(O(1)\). Hence
+\(\tr K_c=-\pi e^{-2c}/u^2+O_c(LJ)\). For \(D_c\), partial
+summation in \eqref{eq:prime-mass} gives the left boundary contribution
+\(\pi(1+\alpha_c)^{-1}(u^{-2}+O(J^2))\), and again the right
+boundary is \(O(1)\). Dividing gives the trace ratio.
+
+The proofs of Lemmas~\ref{lem:weight} and \ref{lem:phase} likewise hold
+with constants depending on \(c\). The first yields the weight
+\(e^{-2cv/L}(v-L)_+\) in the positive term \(V_c\); the cutoff shift
+\(\log\pi\) changes this weight by only \(O_c(1)\). For the second,
+\[
+ \left|\int_\R W_{c,L}(v)e^{i\xi v}\,dv\right|
+   =\frac{e^{-2c}}{(2c/L)^2+\xi^2},
+\]
+so the same Schur estimate is \(O_c(J)\). The bound
+\(\|R_c\|_{\op}\ll S\) in Section~3 uses only \(0<\alpha_c\leq\beta\).
+Since \(K_c=R_c-V_c\) with \(V_c\ge0\), it also follows that
+\(\|(K_c)_+\|_{\op}\ll S\): positive eigenvalues are \(O(S)\)
+while the negative edge has size comparable to \(L\).
+The right block of \(V_c\) keeps its bound \(O(N^{-2\beta}(1+J^3))\),
+while the left block is \(O_c(L)\). Thus its mixed blocks are \(o_c(1)\).
+Combining these estimates gives
+\[
+ \langle D_cf,f\rangle=Q_{d_{c,L}}(f)+O_c(J^2)\|f\|^2,\qquad
+ \langle K_cf,f\rangle=-Q_{W_{c,L}}(f)+O_c(J^3)\|f\|^2,
+\]
+so the form of \(D_c+K_c\) differs from \(Q_{a_{c,L}}\) by at most
+\(O_c(J^3)\|f\|^2\). Here \(Q_q\) is defined as in Section~3 using
+\(\alpha_c\).
+
+Plancherel bounds each model form by \(2\pi\) times its maximum weight
+on unit vectors. Wave-packet tests of frequency width \(\sqrt L\), as in the
+proof of Theorem~\ref{thm}, attain these maxima to \(o_c(L)\). In the
+variable \(x=v/L\),
+\[
+ \max_{x\geq0}e^{-2cx}x=\frac1{2ce},\qquad
+ \max_{x\geq0}e^{-2cx}\min(x,1)=
+ \begin{cases}
+  \dfrac1{2ce},&c\geq\dfrac12,\\
+  e^{-2c},&0<c<\dfrac12.
+ \end{cases}
+\]
+The diagonal peaks at \(x=1/(2c)\), while the combined weight peaks
+at \(x=\min(1,1/(2c))\). At \(c=1/2\) these points coincide at the
+cutoff. The maximum of \(e^{-2cx}(x-1)_+\) is \(1/(2ce^{1+2c})\).
+These maxima give the operator norms and the ratio.
+
+Finally, let \(u_{c,v}(t)=m_{\alpha_c}(t)e^{-itv}\) on the left boundary,
+with zero right component. The positive integral
+\(A_{c,L}=\int W_{c,L}(v)u_{c,v}\otimes u_{c,v}\,dv\)
+represents \(Q_{W_{c,L}}\). The comparison above
+gives \(\|K_c+A_{c,L}\|_{\op}=O_c(J^3)\). The decomposition in
+Section~2 gives \(\|K_c\|_1=O_c(L^2)\), and integrating the rank-one
+traces gives \(\|A_{c,L}\|_1=O_c(L^2)\). The inequality
+\(\|E\|_{\HS}^2\leq\|E\|_{\op}\|E\|_1\) for the singular values of
+\(E=K_c+A_{c,L}\) therefore gives \(\|E\|_{\HS}^2=o_c(L^3)\).
+The rank-one kernel calculation
+from Corollary~\ref{cor:model}, with
+\(w_c(x)=e^{-2cx}(x-1)_+\), gives
+\[
+ \lim_{N\to\infty}L^{-3}\|A_{c,L}\|_{\HS}^2
+ =\pi^2\|w_c\|_2^2
+ =\frac{\pi^2e^{-4c}}{32c^3},
+\]
+which proves the claimed Hilbert--Schmidt asymptotic.
+\end{proof}
+
+\section{Spectral counts for the diagonal, model and sum}\label{sec:weyl}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weyl}]
+Fix \(c>0\), set \(h=L^{-1}\), \(a=1+ch\), and take one of the
+pairs \((B,q)\) in the theorem. On the boundary direct sum let
+\(\mathcal A_{q,L}\) be the operator with form \(Q_{q(\cdot/L)}\),
+using \(\alpha_c=c/L\). For \(q=w_c\) it equals \(A_{c,L}/L\) of
+Section~\ref{sec:scale}. Since \(d_{c,L}(v)=L d_c(v/L)\), and likewise
+for the other two weights, the form comparisons there give, for \(B\)
+extended by zero,
+\begin{equation}\label{eq:transfer-scale}
+ \|B/L-\mathcal A_{q,L}\|_{\op}=O_c(J^3/L)=o_c(1).
+\end{equation}
+
+\emph{The Gram kernel.}
+On the left boundary define \(C:L^2(dt)\to L^2(dv)\) by
+\[
+ (Cf)(v)=\sqrt{q(v/L)}\,\langle f,u_{c,v}\rangle .
+\]
+This map is Hilbert--Schmidt since
+\(\|u_{c,v}\|_2^2=\pi/a\) and \(q\) is nonnegative and integrable.
+By construction, \(C^*C\) is the left block of \(\mathcal A_{q,L}\);
+the right and mixed blocks vanish.
+The Fourier transform of \((a^2+t^2)^{-1}\) gives the real Gram factor
+\(\langle u_{c,v'},u_{c,v}\rangle=(\pi/a)e^{-a|v-v'|}\).
+Under the unitary dilation \(g(v)\mapsto L^{1/2}g(Lx)\), the kernel
+of \(CC^*\) therefore becomes
+\[
+ \sqrt{q(x)}\,\frac{\pi}{ah}e^{-a|x-y|/h}\sqrt{q(y)} .
+\]
+Let \(H_0=-h^2\partial_x^2+a^2\) on the line. Its inverse has kernel
+\((2ah)^{-1}e^{-a|x-y|/h}\). Thus \(\mathcal A_{q,L}\) has the same nonzero
+eigenvalues, with multiplicity, as
+\(2\pi M_{\sqrt q}H_0^{-1}M_{\sqrt q}\).
+
+\emph{Reduction to a one-dimensional count.}
+Fix \(s>0\) and write \(V_s=2\pi q/s\).
+By the Birman--Schwinger principle at energy zero,
+\begin{equation}\label{eq:bs}
+ N_>(s;\mathcal A_{q,L})=N_<\bigl(0;-h^2\partial_x^2+a^2-V_s\bigr),
+\end{equation}
+where \(N_<\) counts strictly negative eigenvalues. Indeed,
+\(H_0^{1/2}:H^1(\mathbb R)\to L^2(\mathbb R)\) is a bijection, and
+the form of \(H_0-V_s\) becomes that of \(I-U^*U\) under this map,
+with \(U=M_{\sqrt{V_s}}H_0^{-1/2}\). The positive eigenvalues of
+\(U^*U\) and \(UU^*\) coincide, and \(UU^*\) is the compact Gram operator
+above divided by \(s\). Thus the negative index of the form is exactly
+the number of eigenvalues of \(UU^*\) strictly greater than one.
+
+Each of the three weights is continuous and tends to zero at both
+ends of the line. Choose a compact interval \(I\) such that
+\(V_s\leq 1/2\) off \(I\).
+The two exterior half-lines then contribute no negative eigenvalues,
+even with Neumann boundary conditions, since \(a\geq1\).
+Partition \(I\) into intervals \(I_j\) of lengths \(\ell_j\).
+Dirichlet conditions at the cuts and the infimum of \(V_s\) on each
+cell give a lower count; Neumann conditions and the supremum give an
+upper count. For a constant value \(b\) on a cell, each count differs from
+\[
+ \frac{\ell_j}{\pi h}\sqrt{(b-a^2)_+}
+\]
+by at most one, since the allowed momenta are \(\pi hk/\ell_j\), with \(k\geq1\) for
+Dirichlet and \(k\geq0\) for Neumann. For a fixed partition, multiply
+the bounds by \(h\) and let \(h\downarrow0\). Then \(a\to1\) and the
+rounding errors disappear. Refining the partition gives, by continuity
+of \(V_s\), the common Riemann integral
+\[
+ \lim_{N\to\infty} L^{-1}N_>(s;\mathcal A_{q,L})
+ =\frac1\pi\int_{\mathbb R}\sqrt{(V_s(x)-1)_+}\,dx=\Phi_q(s).
+\]
+
+\emph{Transfer to the arithmetic operators.}
+Extending \(B\) by zero adds no eigenvalues above a positive threshold.
+For \(0<\varepsilon<\theta/2\), the min--max principle and
+\eqref{eq:transfer-scale} give, for all sufficiently large \(N\),
+\[
+ N_>(\theta+\varepsilon;\mathcal A_{q,L})\le N_>(\theta L;B)
+ \le N_>(\theta-\varepsilon;\mathcal A_{q,L}).
+\]
+The limiting integral is continuous at every \(\theta>0\), since for
+\(s\in[\theta/2,3\theta/2]\) its integrand is bounded and supported in
+a common compact set. Divide by \(L\) and let \(\varepsilon\downarrow0\)
+after taking the upper and lower limits. This proves \eqref{eq:weyl}.
+For \(q=w_c\), the integral is positive exactly when
+\(\theta<2\pi\max w_c=\theta_c\). At equality it vanishes.
+For \(\theta>\theta_c\), Proposition~\ref{prop:scale}
+gives \(\|K_c\|_{\op}/L\to\theta_c\), so the count is eventually zero.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:bands}]
+The weights \(d_1\) and \(a_1\) agree for \(x\le1\). For \(x>1\),
+\(a_1(x)=e^{-2x}<x e^{-2x}=d_1(x)\), and \(d_1\) decreases from
+\(d_1(1)=e^{-2}\) to zero. When \(\theta\ge2\pi e^{-2}\), this tail
+contributes to neither integral in \eqref{eq:weyl}; the common coefficient
+is positive if \(\theta<2\pi d_1(1/2)=\pi/e\). For
+\(0<\theta<2\pi e^{-2}\), there is an interval immediately to the right
+of \(1\) on which \(2\pi d_1>\theta\) and \(d_1>a_1\). The integrand for
+\(d_1\) is strictly larger there and no smaller elsewhere. Subtracting
+the two limits in \eqref{eq:weyl} proves the assertion.
+\end{proof}
+
+For the beta model, the coefficient \(\Phi_{w_c}(\theta)\) is \(1/(2\pi)\)
+times the area where \(p_c(x,\xi)=2\pi w_c(x)/(1+\xi^2)>\theta\).
+Integrating this area in \(\theta\) and using Tonelli gives
+\[
+ \int_0^\infty \Phi_{w_c}(\theta)\,d\theta=\pi\int_{\mathbb R}w_c(x)\,dx,
+ \qquad
+ 2\int_0^\infty \theta\Phi_{w_c}(\theta)\,d\theta
+     =\pi^2\int_{\mathbb R}w_c(x)^2\,dx .
+\]
+These are the coefficients of \(-\tr K_c\) and \(\|K_c\|_{\HS}^2\)
+in Proposition~\ref{prop:scale}. At \(c=1\) their ratio (second to
+first) is \(\pi/(8e^2)\), whereas the count has a positive leading term
+all the way up to \(\pi/e^3\).
+
+\section{Consequences for the residual}\label{sec:count}
+Under \(\mathrm{GRH}(N)\), the trace bounds for \(P,D\) and
+Corollary~\ref{cor:model} imply \(\|T\|_1\ll L^2\).
+Since \(T=P-(D+K)\) and \(P\ge0\), \eqref{form} gives the two order
+bounds in Corollary~\ref{cor:full}. In particular, at the threshold
+\(\delta_N=L^{3/2}\sqrt{S/N}\) of \cite[Thm.~6.1]{LL}, the eigenvalues
+of \(T\), counted with multiplicity, satisfy
+\[
+ \#\{j:|\lambda_j|>\delta_N\}
+ \le\frac{\|T\|_1}{\delta_N}\ll\sqrt{NL/S}.
+\]
+The earlier Hilbert--Schmidt bound gives \(O(NL/S)\). The component
+Weyl laws concern fixed multiples of \(L\); since
+\(\delta_N/L=\sqrt{LS/N}\to0\), they give no count for the full
+residual at \(\delta_N\).
+
+Trace class also gives the ordinary Fredholm determinant \(\det(I-zT)\). For fixed \(N\)
+the Li--Liu product \(\Xi_N(z)=\prod_j(1-4z(1-z)\lambda_j^2/\delta_N^2)\)
+satisfies \(\log\max_{|z|\le r}|\Xi_N(z)|=o_N(r)\) as \(r\to\infty\).
+Indeed, \(r^{-1}\log(1+8r^2\lambda_j^2/\delta_N^2)\) tends to zero for
+each \(j\) and is dominated for \(r\ge1\) by \(C_N|\lambda_j|\), a
+summable majorant.
+
+For the counting vector \(v_N\) associated with a fixed admissible
+weight \(\phi\), Li and Liu's exact identity \cite[Thm.~7.1]{LL} is
+\[
+ G(N)=c_\phi S-\langle T v_N,v_N\rangle .
+\]
+Thus a positive count requires an \emph{upper} bound for
+\(\langle T v_N,v_N\rangle\) strictly below \(c_\phi S\).
+The count uses von Mangoldt weights, so deducing a representation by
+two primes also requires controlling the contribution of higher prime powers.
+Corollary~\ref{cor:full} bounds the negative spectrum on the scale
+\(L\), but its upper bound still contains \(P\). In particular our
+estimates establish neither spectral hypothesis R nor S and are
+compatible with the proposed obstruction to R in \cite{YL}.
+
+\section*{Declarations}
+\noindent\textbf{Funding.} The author received no funding for this work.
+
+\noindent\textbf{Competing interests.} The author declares no competing interests.
+
+\noindent\textbf{Data availability.} The results are proved analytically.
+No dataset is required to verify the results reported in this article.
+
+\noindent\textbf{Use of artificial intelligence.} OpenAI Codex assisted in
+reviewing, revising, and translating the manuscript. OpenAI Codex also assisted
+in formulating the comparison in Corollary~\ref{cor:bands} and in developing and
+drafting its proof. The author bears responsibility for the final text and its
+mathematical claims.
+
+\begin{thebibliography}{9}
+\bibitem{LL} J. Li and J. Liu, \emph{A conditional proof of the Goldbach
+conjecture}, manuscript posted by Shandong University, 13 November 2026.
+\href{https://mrc.sdu.edu.cn/english/info/1018/1514.htm}{Manuscript and abstract}.
+\bibitem{YL} Y. Liu, \emph{Failure of the Li--Liu spectral hypothesis R under
+Dirichlet GRH}, preprint, 21 November 2026.
+\href{https://hexagonmath.org/2611.00788v1}{Hexagon 2611.00788v1}.
+\bibitem{PPV} \'A. Pelayo, L. Polterovich and S. V\~u Ng\d{o}c,
+\emph{Semiclassical quantization and spectral limits of
+\(\hbar\)-pseudodifferential and Berezin--Toeplitz operators},
+Proc. Lond. Math. Soc. (3) \textbf{109} (2014), 676--696.
+\href{https://doi.org/10.1112/plms/pdu015}{doi:10.1112/plms/pdu015}.
+\bibitem{Frank} R.~L. Frank, \emph{Weyl's law under minimal assumptions},
+in \emph{From Complex Analysis to Operator Theory: A Panorama} (2023),
+549--572. \href{https://doi.org/10.1007/978-3-031-31139-0_20}{doi:10.1007/978-3-031-31139-0\_20}.
+\end{thebibliography}
+\end{document}
